@@ -1,0 +1,100 @@
+using System;
+
+namespace MyApp
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            while (true)
+            {
+                Console.WriteLine("\n1 - SOMA ");
+                Console.WriteLine("2 - SUBTRAÇÃO ");
+                Console.WriteLine("3 - MULTIPLICAÇÃO ");
+                Console.WriteLine("4 - DIVISÃO");
+                Console.WriteLine("0 - SAIR");
+                Console.WriteLine("C - LIMPAR ENTRADA");
+
+                Console.Write("Escolha uma opção: ");
+                string input = Console.ReadLine();
+
+                if (input.ToUpper() == "C")
+                {
+                    Console.Clear();
+                    Console.WriteLine("Entrada cancelada. Retornando ao menu...");
+                    continue;
+                }
+
+                if (input == "0")
+                {
+                    Console.WriteLine("Encerrando o programa...");
+                    break;
+                }
+
+                int numero;
+
+                try
+                {
+                    numero = int.Parse(input);
+                }
+                catch
+                {
+                    Console.WriteLine("Entrada inválida. Digite um número entre 1 e 4, 0 para sair ou C para limpar.");
+                    continue;
+                }
+
+                int n1, n2;
+
+                Console.WriteLine("Escreva o primeiro número (ou 'C' para cancelar): ");
+                string entrada1 = Console.ReadLine();
+                if (entrada1.ToUpper() == "C")
+                {
+                    Console.WriteLine("Operação cancelada.");
+                    continue;
+                }
+                n1 = int.Parse(entrada1);
+
+                Console.WriteLine("Escreva o segundo número (ou 'C' para cancelar): ");
+                string entrada2 = Console.ReadLine();
+                if (entrada2.ToUpper() == "C")
+                {
+                    Console.WriteLine("Operação cancelada.");
+                    continue;
+                }
+                n2 = int.Parse(entrada2);
+
+                switch (numero)
+                {
+                     //SOMA
+                    case 1:
+                        Console.WriteLine($"O resultado é = {n1 + n2}");
+                        break;
+                    //SUBTRAÇÃO
+                    case 2:
+                        Console.WriteLine($"O resultado é = {n1 - n2}");
+                        break;
+                    //MULTIPLICAÇÃO
+                    case 3:
+                        Console.WriteLine($"O resultado é = {n1 * n2}");
+                        break;
+                    //DIVISÃO
+                    case 4:
+                        if (n2 == 0)
+                        {
+                            Console.WriteLine("Erro: divisão por zero.");
+                        }
+                        else
+                        {
+                            double result = (double)n1 / n2;
+                            Console.WriteLine($"O resultado é = {result}");
+                        }
+                        break;
+
+                    default:
+                        Console.WriteLine("Opção inválida.");
+                        break;
+                }
+            }
+        }
+    }
+}
